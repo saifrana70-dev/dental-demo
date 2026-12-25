@@ -350,4 +350,141 @@ fab.onclick=()=>{const c=location.hash=='#admin'?'admin':location.hash=='#accoun
 addEventListener('hashchange',()=>{box.hidden=true})}
 
 addEventListener('hashchange',route);route();
-</script></body></html>
+</script><!--adm3--><style>@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap');
+#v-admin{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f3f7f6;color:#0b2b33}
+#v-admin :is(button,input,select,textarea){font-family:inherit}
+#v-admin #aside{background:#0b2b33;border-right:4px solid #c9a96a}
+#v-admin #tabs .s{padding:8px 12px}#v-admin #tabs .s.on{background:rgba(201,169,106,.18);color:#fff;box-shadow:inset 3px 0 0 #c9a96a}
+#v-admin #panel header{background:transparent;box-shadow:none;padding:6px 130px 6px 2px}
+#v-admin #panel h1{font:600 32px Fraunces,Georgia,serif}#v-admin #panel header .out{right:0}
+#v-admin #panel h3,#v-admin #panel h2{font-family:Fraunces,Georgia,serif;font-weight:600}
+#v-admin #panel :is(.card,.rc,.item){border:1px solid #dfe9e8;box-shadow:0 10px 30px -22px rgba(11,43,51,.35);border-radius:18px}
+#v-admin #panel button.s{border-radius:999px;padding:9px 16px;margin:0 6px 6px 0}#v-admin #panel button.s.on{background:#14706c;border-color:#14706c;color:#fff}
+#v-admin textarea.s{width:100%;margin:8px 0}
+.topbar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.topbar>.s{margin:0!important}
+.find{flex:1;min-width:200px;position:relative}.find input{width:100%;margin:0;padding:12px 18px!important;border-radius:999px!important;background:#fff!important}
+.results{position:absolute;z-index:25;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #dfe9e8;border-radius:14px;box-shadow:0 18px 40px -20px rgba(11,43,51,.5);padding:6px}.results:empty{display:none}.results .s{display:block;width:100%;text-align:left;border:0!important;margin:0!important}.results p{margin:8px 12px}
+.bell{position:relative}.bell>.s{margin:0!important}.bell .results{left:auto;width:230px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}#v-admin #panel .days .s{flex:none;min-width:86px;border-radius:16px;display:flex;flex-direction:column;align-items:center}.days b{font-size:22px}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;align-items:start;margin-bottom:14px}
+.ap{border:1px solid #dfe9e8;border-left:5px solid #14706c;border-radius:14px;padding:12px;margin-top:10px;display:flex;flex-direction:column;gap:10px}.ap.s0{border-left-color:#c9a96a}.ap.s2,.ap.s3{border-left-color:#4f5fa8;background:#f7f8fd}.ap.s4{border-left-color:#86a85c;background:#f7faf3}.ap.s5{border-left-color:#c0392b;background:#fff6f5}.ap .time{min-width:66px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #eef3f3;padding:8px 0}.line .s{margin:0!important}
+.phead{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.phead h2{margin:0}.av.big{width:58px;height:58px;font-size:20px}
+.legendb{display:flex;flex-wrap:wrap}.legendb i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #9bb;margin-right:6px}
+#v-admin .teeth{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;margin:8px 0;padding-bottom:4px}#v-admin #panel .teeth button.s{flex:1 0 36px;padding:12px 0;margin:0;border-radius:10px 10px 16px 16px;color:#0b2b33}
+@media(max-width:760px){#v-admin #panel{padding:14px 14px 90px}#v-admin #panel h1{font-size:26px}.find{flex-basis:100%}}
+</style><script>/* Admin v3: spec sections layered over the existing admin. Existing data and screens are kept. */
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const can3=k=>ROLES[role()].includes(k), isOwner=()=>role()=='Owner', clin=()=>role()=='Owner'||role()=='Doctor';
+S.plans=S.plans||[{p:P0,title:'Restore lower left molar',doc:DRS[0],status:'Accepted',steps:[{n:'Root canal',fee:15000,done:true},{n:'Crown',fee:18000,done:false}]},{p:'Sample Patient C',title:'Teeth alignment',doc:DRS[0],status:'Proposed',steps:[{n:'Braces',fee:120000,done:false}]}];
+S.notes=S.notes||[];S.pay=S.pay||[];S.log=S.log||[];S.wait=S.wait||[];S.cancelled=S.cancelled||[];S.codes=S.codes||{};
+S.suppliers=S.suppliers||[['Sample Dental Supplies','0300 0000000'],['Sample Lab Materials','0300 0000001']];
+S.po=S.po||[{d:today(),sup:'Sample Dental Supplies',item:'Gloves (box)',qty:20,cost:18000,paid:0,status:'Ordered'}];
+const code=n=>{if(!S.codes[n]){S.codes[n]='FDC-'+String(Object.keys(S.codes).length+1).padStart(4,'0');keep()}return S.codes[n]};
+S.Patients.forEach(r=>code(r[0]));
+const note=(what)=>{S.log.unshift([new Date().toLocaleString(),me()||role(),what]);S.log.length=Math.min(S.log.length,200);keep()};
+const b3=button;button=function(p,x,f,on){return b3(p,x,e=>{if(/save|add|delete|cancel|approve|^done|receive|refund|sign|accept|decline|pay |check in|start|no show/i.test(x)&&!/^\+ Add (treatment|medicine)$/.test(x))note(x.replace(/^\+ /,'')+' · '+tab);f(e)},on)};
+
+/* navigation */
+[['Treatment plans','Clinic'],['Payments and dues','Accounts'],['Suppliers and purchases','Resources'],['Activity log','Management']].forEach(([k,g])=>M[k]=[g]);
+M.Dashboard=['Overview'];M['Appointment requests']=['Front desk'];M.Appointments=['Front desk'];
+ORDER.splice(0,ORDER.length,'Dashboard','Appointment requests','Appointments','Patients','Treatment plans','Treatments','Prescriptions','Lab orders','Services','New bill','Invoices','Payments and dues','Expenses','Reports','Inventory','Suppliers and purchases','Equipment','Sterilisation','Reminders','Patient questions','Feedback','Staff','Staff rights','Activity log');
+const give=(r,...k)=>k.forEach(x=>ROLES[r].includes(x)||ROLES[r].push(x));
+if(!S.v3){give('Doctor','Treatment plans');give('Front desk','Payments and dues','Treatment plans');give('Assistant','Suppliers and purchases');S.v3=1;S.rights={Doctor:ROLES.Doctor,'Front desk':ROLES['Front desk'],Assistant:ROLES.Assistant};keep()}
+ROLES.Owner=ORDER;
+IC['Treatment plans']=IC.Treatments;IC['Payments and dues']=IC.Invoices;IC['Suppliers and purchases']=IC['Lab orders'];IC['Activity log']=IC.Prescriptions;
+
+/* appointments: day board */
+let bday=null,move=null;
+const STAT=['Requested','Booked','Arrived','In chair','Done','No show'],LABEL={Booked:'Confirmed',Arrived:'Checked in','In chair':'In progress',Done:'Completed'},lab=s=>LABEL[s]||s;
+const NEXT={Requested:['Approve','Booked'],Booked:['Check in','Arrived'],Arrived:['Start','In chair'],'In chair':['Done','Done']};
+appts=function(P){bday=bday&&D.includes(bday)?bday:D[0];
+const days=el('div',P,null,'days');D.forEach(d=>{const b=b3(days,'',()=>{bday=d;admin()},d==bday);el('small',b,d.slice(0,3));el('b',b,d.slice(8,10));el('small',b,mine().filter(x=>x.d==d).length+' booked')});
+const list=mine().filter(x=>x.d==bday);
+stats(P,[['Booked',list.length],['Waiting to be seen',list.filter(x=>st(x)=='Arrived').length],['Completed',list.filter(x=>st(x)=='Done').length],['No show',list.filter(x=>st(x)=='No show').length],['Cancelled',S.cancelled.filter(x=>x.d==bday).length]]);
+const f=el('details',P,null,'card');f.open=!!move;el('summary',f,move?'Reschedule '+move.n:'+ New booking or walk-in');const g=el('div',f,null,'g'),d=input(g,['Date',D.join('|')],move?move.d:bday),t=input(g,['Time',T.join('|')],move?move.t:null),n=input(g,['Patient name'],move&&move.n),m=input(g,['Mobile'],move&&move.p),dc=input(g,['Doctor',me()||DR],move&&move.doc),so=input(g,['Source','Phone|Walk-in|WhatsApp|Desk'],move&&move.src),msg=el('p',f);
+button(f,move?'Save new time':'Add booking',()=>{if(!n.value.trim()){msg.textContent='Enter the patient name.';return}if(B.some(x=>x!==move&&x.d==d.value&&x.t==t.value&&x.doc==dc.value)){msg.textContent='That doctor is already booked then.';return}const v={d:d.value,t:t.value,n:n.value.trim(),p:m.value,doc:dc.value,src:so.value};move?Object.assign(move,v):B.push({...v,st:so.value=='Walk-in'?'Arrived':'Booked'});move=null;bday=v.d;save();admin()},1);
+if(move)b3(f,'Keep old time',()=>{move=null;admin()});
+const board=el('div',P,null,'board');const docs=DRS.filter(x=>!me()||x==me());if(list.some(x=>!docs.includes(x.doc))&&!me())docs.push('Unassigned');
+docs.forEach(name=>{const col=el('section',board,null,'rc');el('h3',col,name);const items=list.filter(x=>name=='Unassigned'?!DRS.includes(x.doc):x.doc==name);if(!items.length)el('p',col,'No appointments.','sub');
+items.forEach(x=>{const s=st(x),c=el('div',col,null,'ap s'+STAT.indexOf(s)),h=el('div',c,null,'ih');el('b',h,x.t,'time');const i=el('div',h,null,'it');el('b',i,x.n);el('small',i,(x.sv||x.src||'Online')+(x.p?' · '+x.p:''));el('span',h,lab(s),tone(s));const a=el('div',c,null,'if');
+if(NEXT[s])button(a,NEXT[s][0],()=>{x.st=NEXT[s][1];save();admin()},1);if(s=='Booked')button(a,'No show',()=>{x.st='No show';save();admin()});if(s!='Done'){b3(a,'Reschedule',()=>{move=x;admin();scrollTo(0,0)});button(a,'Cancel',()=>{S.cancelled.push(x);B.splice(B.indexOf(x),1);keep();save();admin()})}if(x.p)wa(a,x.p,'Reminder: your dental appointment is on '+x.d+' at '+x.t)})});
+const w=el('section',P,null,'rc');el('h3',w,'Waiting list');el('p',w,'Patients who want an earlier slot.','sub');const wg=el('div',w,null,'g'),wn=input(wg,['Name']),wm=input(wg,['Mobile']),wr=input(wg,['Preferred time']);button(w,'+ Add to waiting list',()=>{if(wn.value.trim()){S.wait.push([wn.value.trim(),wm.value,wr.value]);keep();admin()}},1);
+S.wait.forEach((r,i)=>{const row=el('div',w,null,'line');el('span',row,r.filter(Boolean).join(' · '));button(row,'Delete',()=>{S.wait.splice(i,1);keep();admin()})})};
+
+/* patient profile with tabs */
+let ptab='Overview',child=false;
+const TOOTH=[['Healthy','#fff'],['Decay','#f6b2b2'],['Filled','#9fdcd8'],['Missing','#c4c9cc'],['Crown','#ead9a6'],['Root canal','#c9b6ee'],['Implant','#a9c3f5']];
+let brush=1;
+const due=name=>S.Invoices.filter(r=>r[1]==name).reduce((a,r)=>a+(r[3]-r[4]),0);
+profile=function(P){const r=S.Patients.find(x=>x[0]==who);if(!r){who=null;admin();return}
+b3(P,'← All patients',()=>{who=null;ptab='Overview';admin()});
+const top=el('div',P,null,'card phead'),av=el('span',top,initials(r[0]),'av big'),i=el('div',top,null,'it');el('h2',i,r[0]);el('small',i,[code(r[0]),r[2]&&r[2]+' years',r[3],r[1]].filter(Boolean).join(' · '));
+if(r[5]&&r[5]!='None')el('span',top,'⚠ Allergy: '+r[5],'b bad');if(r[6]&&r[6]!='None')el('span',top,r[6],'b warn');if(!me()&&due(r[0])>0)el('span',top,'Due '+rs(due(r[0])),'b warn');
+button(top,'Download history',()=>history(who),1);
+const tabs=['Overview','Appointments',...(clin()?['Tooth chart','Clinical notes','Treatments','Treatment plans','Prescriptions','Documents']:[]),...(can3('Invoices')?['Invoices']:[])];if(!tabs.includes(ptab))ptab='Overview';
+const bar=el('div',P,null,'seg');tabs.forEach(k=>b3(bar,k,()=>{ptab=k;admin()},k==ptab));
+const rows=(k,ix)=>table(P,ix.map(n=>cols(k)[n][0]),S[k].filter(x=>x[1]==who).map(x=>ix.map(n=>x[n])));
+if(ptab=='Overview'){const kv=el('div',el('div',P,null,'card'),null,'kv');cols('Patients').slice(1).forEach((c,n)=>{const x=el('div',kv);el('small',x,c[0]);el('span',x,r[n+1]||'–')});const fam=S.Patients.filter(x=>x[0]!=who&&(x[4]==who||x[0]==r[4]||(r[4]!='Self'&&x[4]==r[4])));if(fam.length){const c=el('div',P,null,'card');el('h3',c,'Family');fam.forEach(x=>b3(c,x[0]+' · '+code(x[0]),()=>{who=x[0];ptab='Overview';admin()}))}
+stats(P,[['Visits',new Set(S.Treatments.filter(t=>t[1]==who&&t[5]=='Completed').map(t=>t[0])).size],['Upcoming',B.filter(x=>x.n==who).length],['Open plans',S.plans.filter(x=>x.p==who&&x.status!='Declined'&&x.steps.some(s=>!s.done)).length]])}
+if(ptab=='Appointments')table(P,['Date','Time','Doctor','Status'],B.filter(x=>x.n==who).map(x=>[x.d.slice(0,10),x.t,x.doc||'Any',lab(st(x))]));
+if(ptab=='Tooth chart'){const c=el('div',P,null,'card');S.chart=S.chart||{};const map=S.chart[who]=S.chart[who]||{};const sw=el('div',c,null,'seg');b3(sw,'Adult teeth',()=>{child=false;admin()},!child);b3(sw,'Child teeth',()=>{child=true;admin()},child);
+el('p',c,'Pick a finding, then tap a tooth.','sub');const lg=el('div',c,null,'legendb');TOOTH.forEach(([n,col],k)=>{const b=b3(lg,n,()=>{brush=k;admin()},brush==k);const d=document.createElement('i');d.style.background=col;b.prepend&&b.prepend(d)});
+(child?['55 54 53 52 51 61 62 63 64 65','85 84 83 82 81 71 72 73 74 75']:['18 17 16 15 14 13 12 11 21 22 23 24 25 26 27 28','48 47 46 45 44 43 42 41 31 32 33 34 35 36 37 38']).forEach(row=>{const w=el('div',c,null,'teeth');row.split(' ').forEach(n=>{const b=b3(w,n,()=>{map[n]=brush;keep();note('Tooth '+n+' marked '+TOOTH[brush][0]+' for '+who);admin()});b.style.background=TOOTH[map[n]||0][1];b.title=TOOTH[map[n]||0][0]})});
+const found=Object.entries(map).filter(e=>e[1]);el('p',c,found.length?'Findings: '+found.map(([n,v])=>n+' '+TOOTH[v][0].toLowerCase()).join(', '):'No findings recorded.')}
+if(ptab=='Clinical notes'){const c=el('div',P,null,'card');el('h3',c,'New note');const g=el('div',c,null,'g'),dc=input(g,['Doctor',me()||DR]),tx=el('textarea',c,null,'s');tx.rows=3;tx.placeholder='Findings, diagnosis, advice, follow-up';button(c,'Sign and save note',()=>{if(tx.value.trim()){S.notes.unshift({p:who,d:new Date().toLocaleString(),doc:dc.value,text:tx.value.trim(),am:[]});keep();admin()}},1);
+S.notes.filter(x=>x.p==who).forEach(x=>{const k=el('div',P,null,'card');el('b',k,x.doc);el('small',k,' · signed '+x.d);el('p',k,x.text);x.am.forEach(a=>el('p',k,'Amendment ('+a[0]+', '+a[1]+'): '+a[2],'sub'));const a=el('input',k,null,'s');a.placeholder='Add an amendment (the signed note is not changed)';button(k,'Save amendment',()=>{if(a.value.trim()){x.am.push([new Date().toLocaleString(),me()||role(),a.value.trim()]);keep();admin()}})})}
+if(ptab=='Treatments')rows('Treatments',[0,2,3,4,5,6]);if(ptab=='Prescriptions')rows('Prescriptions',[0,2,3,4]);if(ptab=='Invoices')rows('Invoices',[0,2,3,4,5]);
+if(ptab=='Treatment plans')plans(P,who);
+if(ptab=='Documents'){const c=el('div',P,null,'card');el('h3',c,'X-rays and documents');el('p',c,'File upload needs a secure server, so it is not part of this demo.')}};
+
+/* treatment plans */
+function plans(P,only){const f=el('details',P,null,'card');el('summary',f,'+ New treatment plan');const g=el('div',f,null,'g'),pl=input(g,['Patient','p'],only),ti=input(g,['Plan name']),dc=input(g,['Doctor',me()||DR]),steps=el('div',f,null,'g');el('p',f,'Tick the services to include. Prices come from your Services list.','sub');
+const picks=S.Services.map(s=>{const l=el('label',steps),i=el('input',l);i.type='checkbox';el('span',l,' '+s[0]+' · '+rs(+s[2]));return[i,s]});
+button(f,'Save plan',()=>{const sel=picks.filter(x=>x[0].checked).map(([,s])=>({n:s[0],fee:+s[2],done:false}));if(ti.value.trim()&&sel.length){S.plans.unshift({p:pl.value,title:ti.value.trim(),doc:dc.value,status:'Proposed',steps:sel});keep();admin()}},1);
+const own=S.plans.filter(x=>only?x.p==only:!me()||x.doc==me());const wrap=el('div',P,null,'rg');if(!own.length)el('p',wrap,'No treatment plans yet.','empty');
+own.forEach(x=>{const c=el('section',wrap,null,'rc'),total=x.steps.reduce((a,s)=>a+s.fee,0),n=x.steps.filter(s=>s.done).length;el('h3',c,x.title);el('p',c,x.p+' · '+x.doc,'sub');el('span',c,x.status,x.status=='Accepted'?'b ok':x.status=='Declined'?'b bad':'b warn');el('div',el('div',c,null,'track'),null,'fill').style.width=100*n/x.steps.length+'%';el('p',c,n+' of '+x.steps.length+' stages done · estimate '+rs(total),'sub');
+x.steps.forEach((s,k)=>{const row=el('div',c,null,'line');el('span',row,(s.done?'✓ ':(k+1)+'. ')+s.n+' · '+rs(s.fee));if(!s.done&&x.status=='Accepted'&&clin())button(row,'Done',()=>{s.done=true;keep();admin()})});
+const a=el('div',c,null,'if');if(x.status=='Proposed'){button(a,'Patient accepted',()=>{x.status='Accepted';keep();admin()},1);button(a,'Patient declined',()=>{x.status='Declined';keep();admin()})}button(a,'Delete',()=>{S.plans.splice(S.plans.indexOf(x),1);keep();admin()})})}
+
+/* payments, ageing, cash closing */
+const METHODS=['Cash','Card','Bank transfer','Wallet'];
+function receipts(day){const out=S.pay.filter(x=>x.d==day).map(x=>({p:x.p,m:x.m,amt:x.amt}));S.Invoices.filter(r=>r[0]==day).forEach(r=>{const later=S.pay.filter(x=>x.inv==r[1]+'|'+r[2]+'|'+r[0]).reduce((a,x)=>a+x.amt,0),first=r[4]-later;if(first)out.push({p:r[1],m:r[5],amt:first})});return out}
+function payments(P){const open=S.Invoices.filter(r=>r[3]-r[4]>0),age=r=>Math.floor((Date.parse(today())-Date.parse(r[0]))/864e5),sumo=a=>a.reduce((n,r)=>n+(r[3]-r[4]),0);
+stats(P,[['Total outstanding',rs(sumo(open))],['0–30 days',rs(sumo(open.filter(r=>age(r)<=30)))],['31–60 days',rs(sumo(open.filter(r=>age(r)>30&&age(r)<=60)))],['Over 60 days',rs(sumo(open.filter(r=>age(r)>60)))]]);
+const t=receipts(today()),cc=el('section',P,null,'rc');el('h3',cc,"Today's cash closing");el('p',cc,'Money actually received today, by method.','sub');const k=el('div',cc,null,'kv');METHODS.forEach(m=>{const x=el('div',k);el('small',x,m);el('span',x,rs(t.filter(v=>v.m==m).reduce((a,v)=>a+v.amt,0)))});el('h2',cc,'Total '+rs(t.reduce((a,v)=>a+v.amt,0)));
+el('h3',P,'Unpaid invoices');const g=el('div',P,null,'rg');if(!open.length)el('p',g,'Nothing is outstanding.','empty');
+open.sort((a,b)=>a[0].localeCompare(b[0])).forEach(r=>{const c=el('section',g,null,'rc'),bal=r[3]-r[4];el('h3',c,r[1]);el('p',c,r[2]+' · '+r[0]+' · '+age(r)+' days','sub');el('p',c,'Balance '+rs(bal)+' of '+rs(+r[3]));const f=el('div',c,null,'g'),am=input(f,['Amount','n'],bal),mt=input(f,['Method',METHODS.join('|')]),msg=el('p',c);
+button(c,'Receive payment',()=>{const v=+am.value;if(!(v>0&&v<=bal)){msg.textContent='Enter an amount up to '+rs(bal)+'.';return}const inv=r[1]+'|'+r[2]+'|'+r[0];r[4]=String(+r[4]+v);S.pay.unshift({d:today(),p:r[1],amt:v,m:mt.value,inv});keep();admin()},1);b3(c,'Statement',()=>history(r[1]))});
+if(S.pay.length){el('h3',P,'Payments received later');table(P,['Date','Patient','Amount','Method'],S.pay.slice(0,20).map(x=>[x.d,x.p,rs(x.amt),x.m]))}}
+
+/* suppliers and purchases */
+function suppliers(P){const open=S.po.filter(x=>x.status=='Received');stats(P,[['Suppliers',S.suppliers.length],['Orders on the way',S.po.filter(x=>x.status=='Ordered').length],['Owed to suppliers',rs(open.reduce((a,x)=>a+x.cost-x.paid,0))]]);
+const f=el('details',P,null,'card');el('summary',f,'+ New purchase order');let g=el('div',f,null,'g');const su=input(g,['Supplier',S.suppliers.map(x=>x[0]).join('|')]),it=input(g,['Item',S.Inventory.map(r=>r[0]).join('|')]),q=input(g,['Quantity','n']),co=input(g,['Total cost (Rs)','n']);button(f,'Save order',()=>{if(+q.value>0&&+co.value>0){S.po.unshift({d:today(),sup:su.value,item:it.value,qty:+q.value,cost:+co.value,paid:0,status:'Ordered'});keep();admin()}},1);
+const a=el('details',P,null,'card');el('summary',a,'+ New supplier');g=el('div',a,null,'g');const n=input(g,['Name']),ph=input(g,['Phone']);button(a,'Save supplier',()=>{if(n.value.trim()){S.suppliers.push([n.value.trim(),ph.value]);keep();admin()}},1);
+const w=el('div',P,null,'rg');S.po.forEach(x=>{const c=el('section',w,null,'rc');el('h3',c,x.item+' × '+x.qty);el('p',c,x.sup+' · '+x.d,'sub');el('span',c,x.status,x.status=='Ordered'?'b warn':'b ok');el('p',c,'Cost '+rs(x.cost)+' · paid '+rs(x.paid));
+if(x.status=='Ordered')button(c,'Receive goods',()=>{const s=S.Inventory.find(r=>r[0]==x.item);if(s)s[2]=String(+s[2]+x.qty);x.status='Received';keep();admin()},1);
+else if(x.paid<x.cost&&isOwner())button(c,'Pay supplier',()=>{S.Expenses.unshift([today(),'Materials',x.sup+': '+x.item,String(x.cost-x.paid)]);x.paid=x.cost;x.status='Paid';keep();admin()},1)});
+const h=el('section',P,null,'rc');el('h3',h,'Stock adjustment');el('p',h,'Record use, wastage or a correction, with a reason.','sub');g=el('div',h,null,'g');const si=input(g,['Item',S.Inventory.map(r=>r[0]).join('|')]),ch=input(g,['Change (use − for stock used)','n']),why=input(g,['Reason','Used in treatment|Wastage|Expired|Returned|Count correction']),m=el('p',h);
+button(h,'Save adjustment',()=>{const s=S.Inventory.find(r=>r[0]==si.value),v=+ch.value;if(!s||!v||+s[2]+v<0){m.textContent='Enter a change that does not take stock below zero.';return}s[2]=String(+s[2]+v);note(si.value+' '+(v>0?'+':'')+v+' ('+why.value+')');keep();admin()},1)}
+function activity(P){el('p',P,'Recent actions on this browser. A real audit trail needs a server so that nobody can change it.','sub');table(P,['When','Who','Action'],S.log.map(r=>[...r]))}
+
+/* dashboard additions */
+const d3=dash;dash=function(P){d3(P);const l=mine(),soon=new Date(Date.now()+60*864e5).toISOString().slice(0,10);
+el('h3',P,'Clinic health');const k=[['Completed visits',l.filter(x=>st(x)=='Done').length],['No show',l.filter(x=>st(x)=='No show').length],['Cancelled',S.cancelled.length],['Registered patients',S.Patients.length]];
+if(isOwner()){k.push(['Owed to suppliers',rs(S.po.filter(x=>x.status=='Received').reduce((a,x)=>a+x.cost-x.paid,0))]);k.push(['Open plan value',rs(S.plans.filter(x=>x.status=='Accepted').reduce((a,x)=>a+x.steps.filter(s=>!s.done).reduce((b,s)=>b+s.fee,0),0))])}
+k.push(['Expiring within 60 days',S.Inventory.filter(r=>r[5]&&r[5]<=soon).length]);stats(P,k)};
+
+/* top bar: search, alerts, quick actions */
+const alerts=()=>[[mine().filter(x=>st(x)=='Requested').length,'booking requests','Appointment requests'],[S.Inventory.filter(r=>+r[2]<+r[3]).length,'low-stock items','Inventory'],[S.Equipment.filter(r=>r[4]!='Working').length,'equipment alerts','Equipment'],[S['Patient questions'].filter(r=>r[4]=='New').length,'new questions','Patient questions']].filter(a=>a[0]&&can3(a[2]));
+let bell=false;
+const v3=admin;admin=function(){v3();const P=$('panel');if(tab=='Appointments'||tab=='Patients'){}
+const extra={'Treatment plans':p=>plans(p),'Payments and dues':payments,'Suppliers and purchases':suppliers,'Activity log':activity}[tab];if(extra)extra(P);
+const bar=document.createElement('div');bar.className='topbar';P.prepend&&P.prepend(bar);
+if(can3('Patients')){const box=el('div',bar,null,'find'),q=el('input',box,null,'s'),res=el('div',box,null,'results');q.placeholder='Find a patient by name, code or mobile';q.oninput=()=>{res.innerHTML='';const v=q.value.trim().toLowerCase();if(!v)return;const hit=S.Patients.filter(r=>(!me()||myPatients().has(r[0]))&&(r[0]+' '+r[1]+' '+code(r[0])).toLowerCase().includes(v)).slice(0,6);hit.forEach(r=>b3(res,r[0]+' · '+code(r[0]),()=>{tab='Patients';who=r[0];ptab='Overview';admin()}));if(!hit.length)el('p',res,'No match.')}}else el('div',bar,null,'find');
+const a=alerts(),total=a.reduce((n,x)=>n+x[0],0),nb=el('div',bar,null,'bell');b3(nb,'🔔'+(total?' '+total:''),()=>{bell=!bell;admin()});if(bell){const dd=el('div',nb,null,'results');a.forEach(([n,t,go_])=>b3(dd,n+' '+t,()=>{bell=false;go(go_)}));if(!a.length)el('p',dd,'All clear.')}
+if(can3('Appointments'))b3(bar,'+ Booking',()=>go('Appointments'));if(can3('New bill'))b3(bar,'+ Bill',()=>go('New bill'),1)};
+if(location.hash=='#admin')admin();
+apptRows=function(P,list){table(P,['Date','Time','Patient','Doctor','Status','Actions'],list.map(x=>[x.d.slice(0,10),x.t,x.n,x.doc||'Any',st(x),c=>{const s=st(x);if(NEXT[s])button(c,NEXT[s][0],()=>{x.st=NEXT[s][1];save();admin()},s=='Requested');if(s!='Done')button(c,'Cancel',()=>{S.cancelled.push(x);B.splice(B.indexOf(x),1);keep();save();admin()});if(x.p)wa(c,x.p,'Reminder: your dental appointment is on '+x.d+' at '+x.t)}]))};
+if(location.hash=='#admin')admin();
+</script><!--/adm3--></body></html>
